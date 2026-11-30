@@ -20,6 +20,7 @@ public class ProgressiServiceTest {
         luca = new Insegnante("luca", "bianchi", "luca@gmail.com", "123");
     }
     
+    @Test
     void passaggioDiCinturaSuperioreAggiornaProfiloAtl() {
     	setUp();
     	service.registraPassaggioCintura(mario, Cintura.GIALLA, luca);

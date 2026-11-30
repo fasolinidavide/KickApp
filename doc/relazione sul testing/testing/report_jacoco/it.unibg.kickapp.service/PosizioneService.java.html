@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="it"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PosizioneService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">KickApp</a> &gt; <a href="index.source.html" class="el_package">it.unibg.kickapp.service</a> &gt; <span class="el_source">PosizioneService.java</span></div><h1>PosizioneService.java</h1><pre class="source lang-java linenums">package it.unibg.kickapp.service;
+
+import java.time.LocalDate;
+
+import it.unibg.kickapp.model.Abbonamento;
+import it.unibg.kickapp.model.Atleta;
+import it.unibg.kickapp.model.CertificatoMedico;
+import it.unibg.kickapp.model.enums.TipoAbbonamento;
+
+<span class="fc" id="L10">public class PosizioneService {</span>
+
+    public CertificatoMedico registraCertificato(Atleta a, LocalDate rilascio, LocalDate scadenza) {
+<span class="pc bpc" id="L13" title="1 of 2 branches missed.">        if (!scadenza.isAfter(rilascio)) {</span>
+<span class="fc" id="L14">            throw new IllegalArgumentException(&quot;La scadenza deve essere successiva al rilascio&quot;);</span>
+        }
+<span class="nc" id="L16">        CertificatoMedico c = new CertificatoMedico(rilascio, scadenza);</span>
+<span class="nc" id="L17">        a.getCertificati().add(c);</span>
+<span class="nc" id="L18">        return c;</span>
+    }
+
+    public Abbonamento rinnovaAbbonamento(Atleta a, TipoAbbonamento tipo, LocalDate inizio, double importo) {
+<span class="fc" id="L22">        Abbonamento ab = new Abbonamento(tipo, inizio, importo);</span>
+<span class="fc" id="L23">        a.getAbbonamenti().add(ab);</span>
+<span class="fc" id="L24">        return ab;</span>
+    }
+
+    public Abbonamento getStatoAbbonamento(Atleta a) {
+<span class="nc" id="L28">        Abbonamento ultimo = null;</span>
+<span class="nc bnc" id="L29" title="All 2 branches missed.">        for (Abbonamento ab : a.getAbbonamenti()) {</span>
+<span class="nc bnc" id="L30" title="All 4 branches missed.">            if (ultimo == null || ab.getDataScadenza().isAfter(ultimo.getDataScadenza())) {</span>
+<span class="nc" id="L31">                ultimo = ab;</span>
+            }
+<span class="nc" id="L33">        }</span>
+<span class="nc" id="L34">        return ultimo;</span>
+    }
+
+    public CertificatoMedico getStatoCertificato(Atleta a) {
+<span class="nc" id="L38">        CertificatoMedico ultimo = null;</span>
+<span class="nc bnc" id="L39" title="All 2 branches missed.">        for (CertificatoMedico c : a.getCertificati()) {</span>
+<span class="nc bnc" id="L40" title="All 4 branches missed.">            if (ultimo == null || c.getDataScadenza().isAfter(ultimo.getDataScadenza())) {</span>
+<span class="nc" id="L41">                ultimo = c;</span>
+            }
+<span class="nc" id="L43">        }</span>
+<span class="nc" id="L44">        return ultimo;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

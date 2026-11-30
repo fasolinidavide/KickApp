@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="it"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Abbonamento.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">KickApp</a> &gt; <a href="index.source.html" class="el_package">it.unibg.kickapp.model</a> &gt; <span class="el_source">Abbonamento.java</span></div><h1>Abbonamento.java</h1><pre class="source lang-java linenums">package it.unibg.kickapp.model;
+
+import java.time.LocalDate;
+
+import it.unibg.kickapp.model.enums.TipoAbbonamento;
+
+public class Abbonamento {
+    private int id;
+    private TipoAbbonamento tipo;
+    private LocalDate dataInizio;
+    private LocalDate dataScadenza;
+    private double importo;
+
+<span class="fc" id="L14">    public Abbonamento(TipoAbbonamento tipo, LocalDate dataInizio, double importo) {</span>
+<span class="fc" id="L15">        this.tipo = tipo;</span>
+<span class="fc" id="L16">        this.dataInizio = dataInizio;</span>
+<span class="fc" id="L17">        this.importo = importo;</span>
+<span class="fc bfc" id="L18" title="All 2 branches covered.">        if (tipo == TipoAbbonamento.MENSILE) {</span>
+<span class="fc" id="L19">            this.dataScadenza = dataInizio.plusMonths(1);</span>
+<span class="fc bfc" id="L20" title="All 2 branches covered.">        } else if (tipo == TipoAbbonamento.TRIMESTRALE) {</span>
+<span class="fc" id="L21">            this.dataScadenza = dataInizio.plusMonths(3);</span>
+        } else {
+<span class="fc" id="L23">            this.dataScadenza = dataInizio.plusYears(1);</span>
+        }
+<span class="fc" id="L25">    }</span>
+
+    public boolean isValido(LocalDate data) {
+<span class="fc bfc" id="L28" title="All 4 branches covered.">        return !data.isBefore(dataInizio) &amp;&amp; !data.isAfter(dataScadenza);</span>
+    }
+
+    public int getId() {
+<span class="nc" id="L32">        return id;</span>
+    }
+
+    public void setId(int id) {
+<span class="nc" id="L36">        this.id = id;</span>
+<span class="nc" id="L37">    }</span>
+
+    public TipoAbbonamento getTipo() {
+<span class="nc" id="L40">        return tipo;</span>
+    }
+
+    public LocalDate getDataInizio() {
+<span class="nc" id="L44">        return dataInizio;</span>
+    }
+
+    public LocalDate getDataScadenza() {
+<span class="fc" id="L48">        return dataScadenza;</span>
+    }
+
+    public double getImporto() {
+<span class="nc" id="L52">        return importo;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

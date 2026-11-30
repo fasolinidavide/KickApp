@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="it"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PrenotazioneService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">KickApp</a> &gt; <a href="index.source.html" class="el_package">it.unibg.kickapp.service</a> &gt; <span class="el_source">PrenotazioneService.java</span></div><h1>PrenotazioneService.java</h1><pre class="source lang-java linenums">package it.unibg.kickapp.service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import it.unibg.kickapp.model.Atleta;
+import it.unibg.kickapp.model.Lezione;
+import it.unibg.kickapp.model.Prenotazione;
+import it.unibg.kickapp.model.enums.Stato;
+import it.unibg.kickapp.model.enums.StatoPrenotazione;
+
+<span class="fc" id="L12">public class PrenotazioneService {</span>
+<span class="fc" id="L13">    private List&lt;PrenotazioneObserver&gt; osservatori = new ArrayList&lt;&gt;();</span>
+
+    public Prenotazione prenota(Atleta a, Lezione l) {
+<span class="fc bfc" id="L16" title="All 2 branches covered.">        if (l.getStato() == Stato.CANCELLATA) {</span>
+<span class="fc" id="L17">            throw new IllegalStateException(&quot;La lezione e' stata cancellata&quot;);</span>
+        }
+<span class="fc bfc" id="L19" title="All 2 branches covered.">        if (!a.isInRegola(l.getData())) {</span>
+<span class="fc" id="L20">            throw new IllegalStateException(&quot;Abbonamento o certificato non valido&quot;);</span>
+        }
+<span class="fc bfc" id="L22" title="All 2 branches covered.">        if (l.isPiena()) {</span>
+<span class="fc" id="L23">            throw new IllegalStateException(&quot;La lezione e' piena&quot;);</span>
+        }
+<span class="fc bfc" id="L25" title="All 2 branches covered.">        for (Prenotazione p : l.getPrenotazioni()) {</span>
+<span class="pc bpc" id="L26" title="1 of 4 branches missed.">            if (p.getAtleta() == a &amp;&amp; p.getStato() == StatoPrenotazione.ATTIVA) {</span>
+<span class="fc" id="L27">                throw new IllegalStateException(&quot;Sei gia' prenotato a questa lezione&quot;);</span>
+            }
+<span class="fc" id="L29">        }</span>
+<span class="fc" id="L30">        Prenotazione p = new Prenotazione(a, l);</span>
+<span class="fc" id="L31">        a.getPrenotazioni().add(p);</span>
+<span class="fc" id="L32">        l.getPrenotazioni().add(p);</span>
+<span class="fc" id="L33">        notifica(p);</span>
+<span class="fc" id="L34">        return p;</span>
+    }
+
+    public void disdici(Prenotazione p) {
+<span class="fc" id="L38">        p.setStato(StatoPrenotazione.DISDETTA);</span>
+<span class="fc" id="L39">        notifica(p);</span>
+<span class="fc" id="L40">    }</span>
+
+    public void registraPresenze(Lezione l, List&lt;Atleta&gt; presenti) {
+<span class="nc bnc" id="L43" title="All 2 branches missed.">        if (!l.isTerminata()) {</span>
+<span class="nc" id="L44">            throw new IllegalStateException(&quot;La lezione non e' ancora terminata&quot;);</span>
+        }
+<span class="nc bnc" id="L46" title="All 2 branches missed.">        for (Prenotazione p : l.getPrenotazioni()) {</span>
+<span class="nc bnc" id="L47" title="All 2 branches missed.">            if (p.getStato() == StatoPrenotazione.ATTIVA) {</span>
+<span class="nc" id="L48">                p.setPresente(presenti.contains(p.getAtleta()));</span>
+<span class="nc" id="L49">                notifica(p);</span>
+            }
+<span class="nc" id="L51">        }</span>
+<span class="nc" id="L52">    }</span>
+
+    public void addObserver(PrenotazioneObserver o) {
+<span class="fc" id="L55">        osservatori.add(o);</span>
+<span class="fc" id="L56">    }</span>
+
+    public void removeObserver(PrenotazioneObserver o) {
+<span class="nc" id="L59">        osservatori.remove(o);</span>
+<span class="nc" id="L60">    }</span>
+
+    private void notifica(Prenotazione p) {
+<span class="fc bfc" id="L63" title="All 2 branches covered.">        for (PrenotazioneObserver o : osservatori) {</span>
+<span class="fc" id="L64">            o.onPrenotazioneModificata(p);</span>
+<span class="fc" id="L65">        }</span>
+<span class="fc" id="L66">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

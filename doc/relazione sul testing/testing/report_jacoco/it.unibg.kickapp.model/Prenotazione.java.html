@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="it"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Prenotazione.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">KickApp</a> &gt; <a href="index.source.html" class="el_package">it.unibg.kickapp.model</a> &gt; <span class="el_source">Prenotazione.java</span></div><h1>Prenotazione.java</h1><pre class="source lang-java linenums">package it.unibg.kickapp.model;
+
+import java.time.LocalDateTime;
+
+import it.unibg.kickapp.model.enums.StatoPrenotazione;
+
+public class Prenotazione {
+    private int id;
+    private LocalDateTime data;
+    private boolean presente;
+    private StatoPrenotazione stato;
+    private Atleta atleta;
+    private Lezione lezione;
+
+<span class="fc" id="L15">    public Prenotazione(Atleta atleta, Lezione lezione) {</span>
+<span class="fc" id="L16">        this.atleta = atleta;</span>
+<span class="fc" id="L17">        this.lezione = lezione;</span>
+<span class="fc" id="L18">        this.data = LocalDateTime.now();</span>
+<span class="fc" id="L19">        this.presente = false;</span>
+<span class="fc" id="L20">        this.stato = StatoPrenotazione.ATTIVA;</span>
+<span class="fc" id="L21">    }</span>
+
+    public int getId() {
+<span class="nc" id="L24">        return id;</span>
+    }
+
+    public void setId(int id) {
+<span class="nc" id="L28">        this.id = id;</span>
+<span class="nc" id="L29">    }</span>
+
+    public LocalDateTime getData() {
+<span class="nc" id="L32">        return data;</span>
+    }
+
+    public boolean isPresente() {
+<span class="nc" id="L36">        return presente;</span>
+    }
+
+    public void setPresente(boolean presente) {
+<span class="nc" id="L40">        this.presente = presente;</span>
+<span class="nc" id="L41">    }</span>
+
+    public StatoPrenotazione getStato() {
+<span class="fc" id="L44">        return stato;</span>
+    }
+
+    public void setStato(StatoPrenotazione stato) {
+<span class="fc" id="L48">        this.stato = stato;</span>
+<span class="fc" id="L49">    }</span>
+
+    public Atleta getAtleta() {
+<span class="fc" id="L52">        return atleta;</span>
+    }
+
+    public Lezione getLezione() {
+<span class="nc" id="L56">        return lezione;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="it"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LezioneService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">KickApp</a> &gt; <a href="index.source.html" class="el_package">it.unibg.kickapp.service</a> &gt; <span class="el_source">LezioneService.java</span></div><h1>LezioneService.java</h1><pre class="source lang-java linenums">package it.unibg.kickapp.service;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
+
+import it.unibg.kickapp.model.Atleta;
+import it.unibg.kickapp.model.Insegnante;
+import it.unibg.kickapp.model.Lezione;
+import it.unibg.kickapp.model.Prenotazione;
+import it.unibg.kickapp.model.enums.Stato;
+import it.unibg.kickapp.model.enums.StatoPrenotazione;
+
+<span class="fc" id="L15">public class LezioneService {</span>
+<span class="fc" id="L16">    private List&lt;Lezione&gt; lezioni = new ArrayList&lt;&gt;();</span>
+
+    public Lezione creaLezione(Insegnante i, LocalDate data, LocalTime ora, int durata, String disciplina, int capienza) {
+<span class="pc bpc" id="L19" title="2 of 4 branches missed.">        if (capienza &lt;= 0 || durata &lt;= 0) {</span>
+<span class="nc" id="L20">            throw new IllegalArgumentException(&quot;Durata e capienza devono essere maggiori di zero&quot;);</span>
+        }
+<span class="fc" id="L22">        Lezione l = new Lezione(i, data, ora, durata, disciplina, capienza);</span>
+<span class="fc" id="L23">        i.getLezioni().add(l);</span>
+<span class="fc" id="L24">        lezioni.add(l);</span>
+<span class="fc" id="L25">        return l;</span>
+    }
+
+    public void cancellaLezione(Lezione l) {
+<span class="fc" id="L29">        l.setStato(Stato.CANCELLATA);</span>
+<span class="pc bpc" id="L30" title="1 of 2 branches missed.">        for (Prenotazione p : l.getPrenotazioni()) {</span>
+<span class="nc" id="L31">            p.setStato(StatoPrenotazione.DISDETTA);</span>
+<span class="nc" id="L32">        }</span>
+<span class="fc" id="L33">    }</span>
+
+    public List&lt;Lezione&gt; getCalendario(LocalDate da, LocalDate a) {
+<span class="fc" id="L36">        List&lt;Lezione&gt; risultato = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        for (Lezione l : lezioni) {</span>
+<span class="fc bfc" id="L38" title="All 4 branches covered.">            if (!l.getData().isBefore(da) &amp;&amp; !l.getData().isAfter(a)) {</span>
+<span class="fc" id="L39">                risultato.add(l);</span>
+            }
+<span class="fc" id="L41">        }</span>
+<span class="fc" id="L42">        return risultato;</span>
+    }
+
+    public List&lt;Atleta&gt; getIscritti(Lezione l) {
+<span class="nc" id="L46">        List&lt;Atleta&gt; iscritti = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L47" title="All 2 branches missed.">        for (Prenotazione p : l.getPrenotazioni()) {</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">            if (p.getStato() == StatoPrenotazione.ATTIVA) {</span>
+<span class="nc" id="L49">                iscritti.add(p.getAtleta());</span>
+            }
+<span class="nc" id="L51">        }</span>
+<span class="nc" id="L52">        return iscritti;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
