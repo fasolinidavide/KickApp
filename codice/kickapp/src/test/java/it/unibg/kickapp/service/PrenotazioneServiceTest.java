@@ -118,6 +118,7 @@ class PrenotazioneServiceTest {
     	assertTrue(errore);
     }
     
+    @Test
     void nonSiPuoPrenotareDueVolteLaStessaLezione() {
     	setUp();
         Lezione lezione = lezioneService.creaLezione(luca, oggi.plusDays(7), LocalTime.of(20, 0), 60, "K", 10);
