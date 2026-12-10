@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="it"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ConnessioneDB.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">KickApp</a> &gt; <a href="index.source.html" class="el_package">it.unibg.kickapp.persistence</a> &gt; <span class="el_source">ConnessioneDB.java</span></div><h1>ConnessioneDB.java</h1><pre class="source lang-java linenums">package it.unibg.kickapp.persistence;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+/**
+ * Accesso al database embedded H2 (pattern Singleton).
+ * Il percorso del file è relativo alla cartella di esecuzione:
+ * nessun percorso assoluto, come richiesto dalle regole del progetto.
+ */
+public final class ConnessioneDB {
+
+<span class="fc" id="L17">    private static final Logger LOG = LogManager.getLogger(ConnessioneDB.class);</span>
+    private static final String URL_DEFAULT = &quot;jdbc:h2:./data/kickapp&quot;;
+
+    private static ConnessioneDB istanza;
+
+    private final String url;
+    private Connection connessione;
+
+<span class="fc" id="L25">    private ConnessioneDB(String url) {</span>
+<span class="fc" id="L26">        this.url = url;</span>
+<span class="fc" id="L27">    }</span>
+
+    /** Restituisce l'unica istanza, creata al primo utilizzo. */
+    public static synchronized ConnessioneDB getIstanza() {
+<span class="pc bpc" id="L31" title="1 of 2 branches missed.">        if (istanza == null) {</span>
+<span class="nc" id="L32">            istanza = new ConnessioneDB(URL_DEFAULT);</span>
+        }
+<span class="fc" id="L34">        return istanza;</span>
+    }
+
+    /**
+     * Solo per i test: usa un database diverso (es. in memoria).
+     * Chiude l'eventuale connessione precedente.
+     */
+    static synchronized void configuraPerTest(String urlTest) {
+<span class="pc bpc" id="L42" title="1 of 2 branches missed.">        if (istanza != null) {</span>
+<span class="nc" id="L43">            istanza.chiudi();</span>
+        }
+<span class="fc" id="L45">        istanza = new ConnessioneDB(urlTest);</span>
+<span class="fc" id="L46">    }</span>
+
+    /** Restituisce una connessione aperta, riaprendola se necessario. */
+    public synchronized Connection getConnessione() throws SQLException {
+<span class="pc bpc" id="L50" title="3 of 4 branches missed.">        if (connessione == null || connessione.isClosed()) {</span>
+<span class="fc" id="L51">            LOG.debug(&quot;Apertura connessione a {}&quot;, url);</span>
+<span class="fc" id="L52">            connessione = DriverManager.getConnection(url, &quot;sa&quot;, &quot;&quot;);</span>
+        }
+<span class="fc" id="L54">        return connessione;</span>
+    }
+
+    /** Chiude la connessione, se aperta. */
+    public synchronized void chiudi() {
+<span class="pc bpc" id="L59" title="1 of 2 branches missed.">        if (connessione != null) {</span>
+            try {
+<span class="fc" id="L61">                connessione.close();</span>
+<span class="nc" id="L62">            } catch (SQLException e) {</span>
+<span class="nc" id="L63">                LOG.warn(&quot;Errore in chiusura connessione&quot;, e);</span>
+<span class="fc" id="L64">            }</span>
+<span class="fc" id="L65">            connessione = null;</span>
+        }
+<span class="fc" id="L67">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

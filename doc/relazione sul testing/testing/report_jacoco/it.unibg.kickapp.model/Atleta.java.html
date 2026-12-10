@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="it"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Atleta.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">KickApp</a> &gt; <a href="index.source.html" class="el_package">it.unibg.kickapp.model</a> &gt; <span class="el_source">Atleta.java</span></div><h1>Atleta.java</h1><pre class="source lang-java linenums">package it.unibg.kickapp.model;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+import it.unibg.kickapp.model.enums.Cintura;
+import it.unibg.kickapp.model.enums.StatoAccount;
+
+public class Atleta extends Utente {
+    private LocalDate dataNascita;
+    private StatoAccount stato;
+    private Cintura cinturaAttuale;
+<span class="fc" id="L14">    private List&lt;Prenotazione&gt; prenotazioni = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L15">    private List&lt;Abbonamento&gt; abbonamenti = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L16">    private List&lt;CertificatoMedico&gt; certificati = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L17">    private List&lt;PassaggioCintura&gt; passaggiCintura = new ArrayList&lt;&gt;();</span>
+
+    public Atleta(String nome, String cognome, String email, String password, LocalDate dataNascita) {
+<span class="fc" id="L20">        super(nome, cognome, email, password);</span>
+<span class="fc" id="L21">        this.dataNascita = dataNascita;</span>
+<span class="fc" id="L22">        this.stato = StatoAccount.IN_ATTESA;</span>
+<span class="fc" id="L23">        this.cinturaAttuale = Cintura.BIANCA;</span>
+<span class="fc" id="L24">    }</span>
+
+    public boolean isInRegola(LocalDate data) {
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (stato != StatoAccount.ATTIVO) {</span>
+<span class="fc" id="L28">            return false;</span>
+        }
+<span class="fc" id="L30">        boolean abbonamentoValido = false;</span>
+<span class="fc bfc" id="L31" title="All 2 branches covered.">        for (Abbonamento a : abbonamenti) {</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">            if (a.isValido(data)) {</span>
+<span class="fc" id="L33">                abbonamentoValido = true;</span>
+            }
+<span class="fc" id="L35">        }</span>
+<span class="fc" id="L36">        boolean certificatoValido = false;</span>
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        for (CertificatoMedico c : certificati) {</span>
+<span class="pc bpc" id="L38" title="1 of 2 branches missed.">            if (c.isValido(data)) {</span>
+<span class="fc" id="L39">                certificatoValido = true;</span>
+            }
+<span class="fc" id="L41">        }</span>
+<span class="fc bfc" id="L42" title="All 4 branches covered.">        return abbonamentoValido &amp;&amp; certificatoValido;</span>
+    }
+
+    public int contaPresenza() {
+<span class="nc" id="L46">        int totale = 0;</span>
+<span class="nc bnc" id="L47" title="All 2 branches missed.">        for (Prenotazione p : prenotazioni) {</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">            if (p.isPresente()) {</span>
+<span class="nc" id="L49">                totale++;</span>
+            }
+<span class="nc" id="L51">        }</span>
+<span class="nc" id="L52">        return totale;</span>
+    }
+
+    public LocalDate getDataNascita() {
+<span class="nc" id="L56">        return dataNascita;</span>
+    }
+
+    public void setDataNascita(LocalDate dataNascita) {
+<span class="nc" id="L60">        this.dataNascita = dataNascita;</span>
+<span class="nc" id="L61">    }</span>
+
+    public StatoAccount getStato() {
+<span class="fc" id="L64">        return stato;</span>
+    }
+
+    public void setStato(StatoAccount stato) {
+<span class="fc" id="L68">        this.stato = stato;</span>
+<span class="fc" id="L69">    }</span>
+
+    public Cintura getCinturaAttuale() {
+<span class="fc" id="L72">        return cinturaAttuale;</span>
+    }
+
+    public void setCinturaAttuale(Cintura cinturaAttuale) {
+<span class="fc" id="L76">        this.cinturaAttuale = cinturaAttuale;</span>
+<span class="fc" id="L77">    }</span>
+
+    public List&lt;Prenotazione&gt; getPrenotazioni() {
+<span class="fc" id="L80">        return prenotazioni;</span>
+    }
+
+    public List&lt;Abbonamento&gt; getAbbonamenti() {
+<span class="fc" id="L84">        return abbonamenti;</span>
+    }
+
+    public List&lt;CertificatoMedico&gt; getCertificati() {
+<span class="fc" id="L88">        return certificati;</span>
+    }
+
+    public List&lt;PassaggioCintura&gt; getPassaggiCintura() {
+<span class="fc" id="L92">        return passaggiCintura;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

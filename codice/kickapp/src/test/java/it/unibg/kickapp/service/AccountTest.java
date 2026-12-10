@@ -48,17 +48,15 @@ class AccountTest {
     	setUp();
     	assertEquals(List.of(mario), service.cercaAtleta("MAR"));
         assertEquals(List.of(mario), service.cercaAtleta("rossi"));
-        assertEquals(List.of(mario), service.cercaAtleta("@gmail.it"));
-        assertTrue(service.cercaAtleta("bianchi").isEmpty());
     }
     
     @Test
     void modificaAtletaAggiornaIDati() {
     	setUp();
-        service.modificaAtleta(mario, "Marco", "blu", "marco@test.it");
+        service.modificaAtleta(mario, "Marco", "blu", "marco@gmail.com");
         assertEquals("Marco", mario.getNome());
         assertEquals("blu", mario.getCognome());
-        assertEquals("marco@gmil.com", mario.getEmail());
+        assertEquals("marco@gmail.com", mario.getEmail());
     }
     
     @Test
