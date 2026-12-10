@@ -1,17 +1,14 @@
 package it.unibg.kickapp;
 
 import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * Punto di ingresso dell'applicazione JavaFX KickApp.
- */
+import it.unibg.kickapp.gui.DatiDemo;
+import it.unibg.kickapp.gui.Navigazione;
+
 public class App extends Application {
 
     private static final Logger LOG = LogManager.getLogger(App.class);
@@ -19,9 +16,11 @@ public class App extends Application {
     @Override
     public void start(Stage stage) {
         LOG.info("Avvio KickApp");
-        var scene = new Scene(new StackPane(new Label("KickApp")), 800, 600);
+        DatiDemo.carica();
+
         stage.setTitle("KickApp");
-        stage.setScene(scene);
+        Navigazione.setStage(stage);
+        Navigazione.vai("login.fxml");
         stage.show();
     }
 
