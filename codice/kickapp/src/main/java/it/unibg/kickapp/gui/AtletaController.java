@@ -65,12 +65,12 @@ public class AtletaController {
     @FXML
     private void initialize() {
         atleta = (Atleta) Servizi.AUTENTICAZIONE.getUtenteCorrente();
-        nomeUtenteLabel.setText("Atleta · " + atleta.getNome() + " " + atleta.getCognome());
+        nomeUtenteLabel.setText("Atleta · " + atleta.getNomeCompleto());
 
         colDataCintura.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getData().format(FORMATO_DATA)));
         colCintura.setCellValueFactory(c -> new SimpleStringProperty(nomeCintura(c.getValue().getNuovaCintura().name())));
         colInsegnante.setCellValueFactory(c -> new SimpleStringProperty(
-                c.getValue().getInsegnante().getNome() + " " + c.getValue().getInsegnante().getCognome()));
+                c.getValue().getInsegnante().getNomeCompleto()));
 
         mostraPosizione();
         mostraProgressi();
