@@ -32,6 +32,10 @@ public abstract class Utente {
             throw new RuntimeException(e);
         }
     }
+    
+    public String getNomeCompleto() {
+        return nome + " " + cognome;
+    }
 
     public int getId() {
         return id;
