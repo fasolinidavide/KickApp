@@ -45,7 +45,7 @@ public class LezioneService {
     public List<Atleta> getIscritti(Lezione l) {
         List<Atleta> iscritti = new ArrayList<>();
         for (Prenotazione p : l.getPrenotazioni()) {
-            if (p.getStato() == StatoPrenotazione.ATTIVA) {
+            if (p.isAttiva()) {
                 iscritti.add(p.getAtleta());
             }
         }

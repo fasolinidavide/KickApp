@@ -33,7 +33,7 @@ public class Lezione {
     public int postiDisponibili() {
         int occupati = 0;
         for (Prenotazione p : prenotazioni) {
-            if (p.getStato() == StatoPrenotazione.ATTIVA) {
+            if (p.isAttiva()) {
                 occupati++;
             }
         }
