@@ -23,7 +23,7 @@ public class PrenotazioneService {
             throw new IllegalStateException("La lezione e' piena");
         }
         for (Prenotazione p : l.getPrenotazioni()) {
-            if (p.getAtleta() == a && p.getStato() == StatoPrenotazione.ATTIVA) {
+            if (p.getAtleta() == a && p.isAttiva()) {
                 throw new IllegalStateException("Sei gia' prenotato a questa lezione");
             }
         }
@@ -44,7 +44,7 @@ public class PrenotazioneService {
             throw new IllegalStateException("La lezione non e' ancora terminata");
         }
         for (Prenotazione p : l.getPrenotazioni()) {
-            if (p.getStato() == StatoPrenotazione.ATTIVA) {
+            if (p.isAttiva()) {
                 p.setPresente(presenti.contains(p.getAtleta()));
                 notifica(p);
             }

@@ -11,8 +11,8 @@ public class Servizi {
 
     public static final AccountService ACCOUNT = new AccountService();
     public static final AutenticazioneService AUTENTICAZIONE = new AutenticazioneService(ACCOUNT);
-    public static final LezioneService LEZIONI = new LezioneService();
     public static final PrenotazioneService PRENOTAZIONI = new PrenotazioneService();
+    public static final LezioneService LEZIONI = new LezioneService(PRENOTAZIONI);
     public static final PosizioneService POSIZIONE = new PosizioneService();
     public static final ProgressiService PROGRESSI = new ProgressiService();
 

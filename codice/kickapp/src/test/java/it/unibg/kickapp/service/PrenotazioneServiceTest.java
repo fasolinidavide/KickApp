@@ -36,7 +36,7 @@ class PrenotazioneServiceTest {
     void setUp() {
         oggi = LocalDate.now();
         service = new PrenotazioneService();
-        lezioneService = new LezioneService();
+        lezioneService = new LezioneService(service);
         luca = new Insegnante("luca", "bianchi", "luca@gmail.com", "123");
 
         lezioneSuccessiva = lezioneService.creaLezione(luca, oggi.plusDays(7), LocalTime.of(18, 45), 60, "K", 1);
@@ -153,6 +153,19 @@ class PrenotazioneServiceTest {
         Prenotazione nuova = service.prenota(mario, lezioneSuccessiva);
 
         assertEquals(StatoPrenotazione.ATTIVA, nuova.getStato());
+    }
+    
+    
+    @Test
+    void cancellaLezioneAvvisaLObserver() {
+        setUp();
+        Prenotazione p = service.prenota(mario, lezioneSuccessiva);
+
+        lezioneService.cancellaLezione(lezioneSuccessiva);
+
+        assertEquals(2, observer.numeroNotifiche);
+        assertEquals(p, observer.ultimaPrenotazione);
+        assertEquals(StatoPrenotazione.DISDETTA, p.getStato());
     }
     
 

@@ -124,7 +124,7 @@ public class InsegnanteController {
     @FXML
     private void initialize() {
         insegnante = (Insegnante) Servizi.AUTENTICAZIONE.getUtenteCorrente();
-        nomeUtenteLabel.setText("Insegnante · " + insegnante.getNome() + " " + insegnante.getCognome());
+        nomeUtenteLabel.setText("Insegnante · " + insegnante.getNomeCompleto());
 
         colData.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getData().format(FORMATO_DATA)));
         colOra.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getOraInizio().toString()));
@@ -133,7 +133,7 @@ public class InsegnanteController {
                 (c.getValue().getCapienzaMassima() - c.getValue().postiDisponibili()) + " / " + c.getValue().getCapienzaMassima()));
         colStato.setCellValueFactory(c -> new SimpleStringProperty(testoStato(c.getValue())));
 
-        colAtleta.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNome() + " " + c.getValue().getCognome()));
+        colAtleta.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNomeCompleto()));
         colEmail.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEmail()));
         colCinturaAttuale.setCellValueFactory(c -> new SimpleStringProperty(nomeCintura(c.getValue().getCinturaAttuale())));
         colPresenze.setCellValueFactory(c -> new SimpleStringProperty(String.valueOf(c.getValue().contaPresenza())));
@@ -201,7 +201,7 @@ public class InsegnanteController {
         }
         List<String> nomi = new ArrayList<>();
         for (Atleta a : Servizi.LEZIONI.getIscritti(l)) {
-            nomi.add(a.getNome() + " " + a.getCognome());
+            nomi.add(a.getNomeCompleto());
         }
         iscrittiTitolo.setText("Iscritti – " + l.getData().format(FORMATO_DATA) + " " + l.getOraInizio() + " (" + nomi.size() + ")");
         listaIscritti.setItems(FXCollections.observableArrayList(nomi));
@@ -280,7 +280,7 @@ public class InsegnanteController {
         }
 
         for (Prenotazione p : l.getPrenotazioni()) {
-            if (p.getStato() == StatoPrenotazione.ATTIVA) {
+            if (p.isAttiva()) {
                 Atleta a = p.getAtleta();
                 CheckBox check = new CheckBox(a.getNome() + " " + a.getCognome());
                 check.setSelected(p.isPresente());

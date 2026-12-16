@@ -26,7 +26,7 @@ class LezioneServiceTest {
     private Insegnante luca;
 
     void setUp() {
-        service = new LezioneService();
+        service = new LezioneService(new PrenotazioneService());
         luca = new Insegnante("Luca", "bianchi", "luca@gmail.com", "123");
     }
 

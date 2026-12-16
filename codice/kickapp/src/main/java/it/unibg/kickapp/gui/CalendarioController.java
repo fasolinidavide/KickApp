@@ -131,7 +131,7 @@ public class CalendarioController implements PrenotazioneObserver {
 
     private Prenotazione trovaPrenotazione(Lezione l) {
         for (Prenotazione p : l.getPrenotazioni()) {
-            if (p.getAtleta() == atleta && p.getStato() == StatoPrenotazione.ATTIVA) {
+            if (p.getAtleta() == atleta && p.isAttiva()) {
                 return p;
             }
         }

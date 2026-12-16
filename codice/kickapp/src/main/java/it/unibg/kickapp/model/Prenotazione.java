@@ -19,6 +19,10 @@ public class Prenotazione {
         this.presente = false;
         this.stato = StatoPrenotazione.ATTIVA;
     }
+    
+    public boolean isAttiva() {
+    	return getStato() == StatoPrenotazione.ATTIVA;
+    }
 
     public int getId() {
         return id;

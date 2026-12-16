@@ -104,17 +104,17 @@ public class AdminController {
         Utente admin = Servizi.AUTENTICAZIONE.getUtenteCorrente();
         nomeUtenteLabel.setText("Amministratore · " + admin.getNome() + " " + admin.getCognome());
 
-        colRichiestaNome.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNome() + " " + c.getValue().getCognome()));
+        colRichiestaNome.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNomeCompleto()));
         colRichiestaEmail.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEmail()));
         colRichiestaNascita.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDataNascita().toString()));
 
-        colAtletaNome.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNome() + " " + c.getValue().getCognome()));
+        colAtletaNome.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNomeCompleto()));
         colAtletaEmail.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEmail()));
         colAtletaStato.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getStato().toString()));
         colAtletaAbbonamento.setCellValueFactory(c -> new SimpleStringProperty(statoAbbonamento(c.getValue())));
         colAtletaCertificato.setCellValueFactory(c -> new SimpleStringProperty(statoCertificato(c.getValue())));
 
-        colInsegnanteNome.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNome() + " " + c.getValue().getCognome()));
+        colInsegnanteNome.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNomeCompleto()));
         colInsegnanteEmail.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEmail()));
 
         tipoAbbonamento.setItems(FXCollections.observableArrayList(TipoAbbonamento.values()));
