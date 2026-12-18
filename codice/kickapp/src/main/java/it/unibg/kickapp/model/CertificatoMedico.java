@@ -4,8 +4,8 @@ import java.time.LocalDate;
 
 public class CertificatoMedico {
     private int id;
-    private LocalDate dataRilascio;
-    private LocalDate dataScadenza;
+    private final LocalDate dataRilascio;
+    private final LocalDate dataScadenza;
 
     public CertificatoMedico(LocalDate dataRilascio, LocalDate dataScadenza) {
         this.dataRilascio = dataRilascio;

@@ -10,7 +10,7 @@ import it.unibg.kickapp.model.enums.Stato;
 import it.unibg.kickapp.model.enums.StatoPrenotazione;
 
 public class PrenotazioneService {
-    private List<PrenotazioneObserver> osservatori = new ArrayList<>();
+    private final List<PrenotazioneObserver> osservatori = new ArrayList<>();
 
     public Prenotazione prenota(Atleta a, Lezione l) {
         if (l.getStato() == Stato.CANCELLATA) {

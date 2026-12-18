@@ -9,6 +9,13 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
+import it.unibg.kickapp.model.Atleta;
+import it.unibg.kickapp.model.Insegnante;
+import it.unibg.kickapp.model.Lezione;
+import it.unibg.kickapp.model.Prenotazione;
+import it.unibg.kickapp.model.enums.Cintura;
+import it.unibg.kickapp.model.enums.Stato;
+import it.unibg.kickapp.model.enums.StatoAccount;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -25,15 +32,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
-
-import it.unibg.kickapp.model.Atleta;
-import it.unibg.kickapp.model.Insegnante;
-import it.unibg.kickapp.model.Lezione;
-import it.unibg.kickapp.model.Prenotazione;
-import it.unibg.kickapp.model.enums.Cintura;
-import it.unibg.kickapp.model.enums.Stato;
-import it.unibg.kickapp.model.enums.StatoAccount;
-import it.unibg.kickapp.model.enums.StatoPrenotazione;
 
 public class InsegnanteController {
 
@@ -191,7 +189,7 @@ public class InsegnanteController {
         listaIscritti.getItems().clear();
         messaggioLezioni.setText("");
     }
-    
+
     @FXML
     private void vediIscritti() {
         Lezione l = tabellaLezioni.getSelectionModel().getSelectedItem();

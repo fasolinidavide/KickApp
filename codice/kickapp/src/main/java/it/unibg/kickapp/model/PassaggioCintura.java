@@ -6,9 +6,9 @@ import it.unibg.kickapp.model.enums.Cintura;
 
 public class PassaggioCintura {
     private int id;
-    private LocalDate data;
-    private Cintura nuovaCintura;
-    private Insegnante insegnante;
+    private final LocalDate data;
+    private final Cintura nuovaCintura;
+    private final Insegnante insegnante;
 
     public PassaggioCintura(LocalDate data, Cintura nuovaCintura, Insegnante insegnante) {
         this.data = data;

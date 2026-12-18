@@ -18,20 +18,20 @@ class AtletaTest {
 	private static final LocalDate OGGI = LocalDate.of(2026, 1, 1);
 
     private Atleta atleta;
-    
+
     void creaAtleta()
     {
         atleta = new Atleta("Mario", "Rossi", "mario@gmail.com", "123", LocalDate.of(2004, 6, 6));
 
     }
-    
+
     @Test
     void nuovoAtleta_InAttesa() {
         creaAtleta();
         assertEquals(StatoAccount.IN_ATTESA, atleta.getStato());
         assertEquals(Cintura.BIANCA, atleta.getCinturaAttuale());
     }
-    
+
     @Test
     void nonInRegola_AccountNonAttivo() {
         creaAtleta();
@@ -39,7 +39,7 @@ class AtletaTest {
         atleta.getCertificati().add(new CertificatoMedico(OGGI, OGGI.plusYears(1)));
         assertFalse(atleta.isInRegola(OGGI));
     }
-    
+
     @Test
     void nonInRegola_SenzaCertificato() {
     	creaAtleta();
@@ -47,7 +47,7 @@ class AtletaTest {
         atleta.getAbbonamenti().add(new Abbonamento(TipoAbbonamento.MENSILE, OGGI, 70));
         assertFalse(atleta.isInRegola(OGGI));
     }
-    
+
     @Test
     void nonInRegola_ConAbbonamentoScaduto() {
     	creaAtleta();

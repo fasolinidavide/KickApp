@@ -3,9 +3,13 @@ package it.unibg.kickapp.service;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+
 import java.time.LocalDate;
 import java.util.List;
+
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import it.unibg.kickapp.model.Atleta;
 import it.unibg.kickapp.model.enums.StatoAccount;
 
@@ -16,40 +20,40 @@ import it.unibg.kickapp.model.enums.StatoAccount;
 class AccountTest {
 	private AccountService service;
     private Atleta mario;
-
+    @BeforeEach
     void setUp() {
         service = new AccountService();
         mario = service.creaAccount("Mario", "Rossi", "mario@gmail.com", "123", LocalDate.of(2000, 5, 1));
     }
-    
+
     @Test
     void nuovoUtenteInAttesa() {
     	setUp();
         assertEquals(StatoAccount.IN_ATTESA, mario.getStato());
         assertTrue(service.getUtenti().contains(mario));
     }
-    
+
     @Test
     void accettaAtleta() {
     	setUp();
     	service.accettaAtleta(mario);
     	assertEquals(StatoAccount.ATTIVO, mario.getStato());
     }
-    
-    @Test 
+
+    @Test
     void rifiutaAtleta() {
     	setUp();
     	service.rifiutaAtleta(mario);
     	assertEquals(StatoAccount.RIFIUTATO, mario.getStato());
     }
-    
+
     @Test
     void cercaAtletaMaiuscole() {
     	setUp();
     	assertEquals(List.of(mario), service.cercaAtleta("MAR"));
         assertEquals(List.of(mario), service.cercaAtleta("rossi"));
     }
-    
+
     @Test
     void modificaAtletaAggiornaIDati() {
     	setUp();
@@ -58,7 +62,7 @@ class AccountTest {
         assertEquals("blu", mario.getCognome());
         assertEquals("marco@gmail.com", mario.getEmail());
     }
-    
+
     @Test
     void rimuoviAtleta() {
     	setUp();

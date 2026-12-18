@@ -3,17 +3,16 @@ package it.unibg.kickapp.gui;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+import it.unibg.kickapp.model.Abbonamento;
+import it.unibg.kickapp.model.Atleta;
+import it.unibg.kickapp.model.CertificatoMedico;
+import it.unibg.kickapp.model.PassaggioCintura;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-
-import it.unibg.kickapp.model.Abbonamento;
-import it.unibg.kickapp.model.Atleta;
-import it.unibg.kickapp.model.CertificatoMedico;
-import it.unibg.kickapp.model.PassaggioCintura;
 
 public class AtletaController {
 

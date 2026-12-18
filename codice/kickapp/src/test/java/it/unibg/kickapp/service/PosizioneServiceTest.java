@@ -1,7 +1,7 @@
 package it.unibg.kickapp.service;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
+import org.junit.jupiter.api.BeforeEach;
 import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
@@ -18,13 +18,13 @@ class PosizioneServiceTest {
     private PosizioneService service;
     private Atleta mario;
     private LocalDate data;
-
+@BeforeEach
     void setUp() {
         service = new PosizioneService();
         mario = new Atleta("Mario", "Rossi", "mario@test.it", "pwd", LocalDate.of(2000, 5, 1));
         data = LocalDate.of(2026, 1, 10);
     }
-    
+
     @Test
     void certificatoConScadenzaPrimaDelRilascioDaErrore() {
     	setUp();
@@ -36,12 +36,12 @@ class PosizioneServiceTest {
         }
         assertTrue(errore);
     }
-    
-    @Test 
+
+    @Test
     void rinnovaAbbonamento(){
     	setUp();
     	Abbonamento abb = service.rinnovaAbbonamento(mario, TipoAbbonamento.ANNUALE, data, 450);
     	assertTrue(mario.getAbbonamenti().contains(abb));
     }
-    
+
 }

@@ -10,16 +10,15 @@ import it.unibg.kickapp.model.Insegnante;
 import it.unibg.kickapp.model.Lezione;
 import it.unibg.kickapp.model.Prenotazione;
 import it.unibg.kickapp.model.enums.Stato;
-import it.unibg.kickapp.model.enums.StatoPrenotazione;
 
 public class LezioneService {
-    private List<Lezione> lezioni = new ArrayList<>();
+    private final List<Lezione> lezioni = new ArrayList<>();
     private final PrenotazioneService prenotazioneService;
 
     public LezioneService(PrenotazioneService prenotazioneService) {
     	this.prenotazioneService = prenotazioneService;
     }
-    
+
 
     public Lezione creaLezione(Insegnante i, LocalDate data, LocalTime ora, int durata, String disciplina, int capienza) {
         if (capienza <= 0 || durata <= 0) {
@@ -59,7 +58,7 @@ public class LezioneService {
         }
         return iscritti;
     }
-    
 
-    
+
+
 }

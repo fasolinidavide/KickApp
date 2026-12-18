@@ -10,7 +10,7 @@ import it.unibg.kickapp.model.Utente;
 import it.unibg.kickapp.model.enums.StatoAccount;
 
 public class AccountService {
-    private List<Utente> utenti = new ArrayList<>();
+    private final List<Utente> utenti = new ArrayList<>();
 
     public Atleta creaAccount(String nome, String cognome, String email, String password, LocalDate dataNascita) {
         Atleta a = new Atleta(nome, cognome, email, password, dataNascita);

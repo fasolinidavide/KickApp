@@ -3,6 +3,7 @@ package it.unibg.kickapp.service;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -24,7 +25,7 @@ class LezioneServiceTest {
 
     private LezioneService service;
     private Insegnante luca;
-
+@BeforeEach
     void setUp() {
         service = new LezioneService(new PrenotazioneService());
         luca = new Insegnante("Luca", "bianchi", "luca@gmail.com", "123");
@@ -37,7 +38,7 @@ class LezioneServiceTest {
         assertEquals(Stato.PROGRAMMATA, l.getStato());
         assertTrue(luca.getLezioni().contains(l));
     }
-    
+
     @Test
     void calendarioLimiti() {
     	setUp();
@@ -52,6 +53,6 @@ class LezioneServiceTest {
         assertFalse(calendario.contains(prima));
         assertFalse(calendario.contains(dopo));
     }
-    
- 
+
+
 }

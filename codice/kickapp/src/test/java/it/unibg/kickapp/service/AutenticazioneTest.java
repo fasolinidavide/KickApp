@@ -4,11 +4,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
-import org.junit.jupiter.api.Test;
-import it.unibg.kickapp.model.Atleta;
-import it.unibg.kickapp.model.Insegnante;
-import it.unibg.kickapp.model.Utente;
 
+import org.junit.jupiter.api.Test;
+
+import it.unibg.kickapp.model.Atleta;
+import it.unibg.kickapp.model.Utente;
+import org.junit.jupiter.api.BeforeEach;
 /**
  * test: login e logout.
  */
@@ -17,7 +18,7 @@ class AutenticazioneTest {
     private AccountService accountService;
     private AutenticazioneService auth;
     private Atleta mario;
-
+@BeforeEach
     void setUp() {
         accountService = new AccountService();
         auth = new AutenticazioneService(accountService);
@@ -32,36 +33,36 @@ class AutenticazioneTest {
         assertEquals(mario, u);
         assertEquals(mario, auth.getUtenteCorrente());
     }
-    
-    @Test 
+
+    @Test
     void emailMaiuscola() {
     	setUp();
     	accountService.accettaAtleta(mario);
     	assertEquals(mario, auth.login("MARIO@gmail.com", "pass123"));
     }
-    
-    @Test 
+
+    @Test
     void passwordMaiuscola() {
     	setUp();
     	accountService.accettaAtleta(mario);
     	assertTrue(auth.login("mario@gmail.com", "PASS123") == null);
-    	assertTrue(auth.getUtenteCorrente() == null); 
+    	assertTrue(auth.getUtenteCorrente() == null);
     }
-    
-    @Test 
+
+    @Test
     void passwordSbagliata() {
     	setUp();
     	accountService.accettaAtleta(mario);
     	assertTrue(auth.login("mario@gmail.com", "pas123") == null);
-    	assertTrue(auth.getUtenteCorrente() == null);    	
+    	assertTrue(auth.getUtenteCorrente() == null);
     }
-    
+
     @Test
     void loginFallitoMail() {
     	setUp();
         assertTrue(auth.login("luca@test.com", "pass123") == null);
     }
-    
+
     @Test
     void atletaInAttesaNonAccede() {
     	setUp();
@@ -74,5 +75,5 @@ class AutenticazioneTest {
         accountService.rifiutaAtleta(mario);
         assertTrue(auth.login("mario@gmail.com", "pass123") == null);
     }
-    
+
 }

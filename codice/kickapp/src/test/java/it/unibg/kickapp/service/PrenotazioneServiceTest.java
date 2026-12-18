@@ -18,7 +18,7 @@ import it.unibg.kickapp.model.Prenotazione;
 import it.unibg.kickapp.model.enums.StatoAccount;
 import it.unibg.kickapp.model.enums.StatoPrenotazione;
 import it.unibg.kickapp.model.enums.TipoAbbonamento;
-
+import org.junit.jupiter.api.BeforeEach;
 /**
  * test: verifica funzionamento observer, prenotazioni in regole e non,
  * limiti sulla prenotazione della lezione
@@ -29,10 +29,10 @@ class PrenotazioneServiceTest {
 	    private Insegnante luca;
 	    private Lezione lezioneSuccessiva;
 	    private Atleta mario;
-	    private ObserverTest observer;
+	    private ObserverDiProva observer;
 	    private LocalDate oggi;
 
-
+@BeforeEach
     void setUp() {
         oggi = LocalDate.now();
         service = new PrenotazioneService();
@@ -43,10 +43,10 @@ class PrenotazioneServiceTest {
 
         mario = creaAtletaInRegola("mario@test.it");
 
-        observer = new ObserverTest();
+        observer = new ObserverDiProva();
         service.addObserver(observer);
     }
-    
+
 
      // Crea un atleta attivo con abbonamento annuale e certificato validi.
     private Atleta creaAtletaInRegola(String email) {
@@ -61,7 +61,7 @@ class PrenotazioneServiceTest {
 
         return atleta;
     }
-    
+
     // funzionamento corretto dell'observer
     @Test
     void prenotaAvvisaLObserver() {
@@ -101,23 +101,23 @@ class PrenotazioneServiceTest {
         }
         assertTrue(errore);
     }
-    
+
     @Test
     void nonSiPuoPrenotareLezionePiena() {
     	setUp();
     	service.prenota(mario, lezioneSuccessiva);
-    	Atleta pino = creaAtletaInRegola("pino@gmail.com"); 
-    	
+    	Atleta pino = creaAtletaInRegola("pino@gmail.com");
+
     	boolean errore = false;
     	try {
     		service.prenota(pino, lezioneSuccessiva);
     	}catch(IllegalStateException e){
     		errore = true;
     	}
-    	
+
     	assertTrue(errore);
     }
-    
+
     @Test
     void nonSiPuoPrenotareDueVolteLaStessaLezione() {
     	setUp();
@@ -132,7 +132,7 @@ class PrenotazioneServiceTest {
         }
         assertTrue(errore);
     }
-    
+
     @Test
     void disdiciLiberaIlPosto() {
     	setUp();
@@ -143,7 +143,7 @@ class PrenotazioneServiceTest {
         assertEquals(StatoPrenotazione.DISDETTA, p.getStato());
         assertFalse(lezioneSuccessiva.isPiena());
     }
-    
+
     @Test
     void dopoLaDisdettPrenotaNuovamente() {
     	setUp();
@@ -154,8 +154,8 @@ class PrenotazioneServiceTest {
 
         assertEquals(StatoPrenotazione.ATTIVA, nuova.getStato());
     }
-    
-    
+
+
     @Test
     void cancellaLezioneAvvisaLObserver() {
         setUp();
@@ -167,6 +167,6 @@ class PrenotazioneServiceTest {
         assertEquals(p, observer.ultimaPrenotazione);
         assertEquals(StatoPrenotazione.DISDETTA, p.getStato());
     }
-    
+
 
 }

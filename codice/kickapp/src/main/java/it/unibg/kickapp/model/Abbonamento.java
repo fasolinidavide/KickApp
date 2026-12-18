@@ -6,10 +6,10 @@ import it.unibg.kickapp.model.enums.TipoAbbonamento;
 
 public class Abbonamento {
     private int id;
-    private TipoAbbonamento tipo;
-    private LocalDate dataInizio;
+    private final TipoAbbonamento tipo;
+    private final LocalDate dataInizio;
     private LocalDate dataScadenza;
-    private double importo;
+    private final double importo;
 
     public Abbonamento(TipoAbbonamento tipo, LocalDate dataInizio, double importo) {
         this.tipo = tipo;
