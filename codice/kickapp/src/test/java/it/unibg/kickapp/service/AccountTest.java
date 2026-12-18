@@ -4,11 +4,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+
 import java.time.LocalDate;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
-
+import org.junit.jupiter.api.BeforeEach;
 import it.unibg.kickapp.model.Atleta;
 import it.unibg.kickapp.model.enums.StatoAccount;
 
@@ -19,7 +20,7 @@ import it.unibg.kickapp.model.enums.StatoAccount;
 class AccountTest {
 	private AccountService service;
     private Atleta mario;
-
+    @BeforeEach
     void setUp() {
         service = new AccountService();
         mario = service.creaAccount("Mario", "Rossi", "mario@gmail.com", "123", LocalDate.of(2000, 5, 1));

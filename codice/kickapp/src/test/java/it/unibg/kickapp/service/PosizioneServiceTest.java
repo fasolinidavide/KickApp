@@ -1,7 +1,7 @@
 package it.unibg.kickapp.service;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
+import org.junit.jupiter.api.BeforeEach;
 import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
@@ -18,7 +18,7 @@ class PosizioneServiceTest {
     private PosizioneService service;
     private Atleta mario;
     private LocalDate data;
-
+@BeforeEach
     void setUp() {
         service = new PosizioneService();
         mario = new Atleta("Mario", "Rossi", "mario@test.it", "pwd", LocalDate.of(2000, 5, 1));

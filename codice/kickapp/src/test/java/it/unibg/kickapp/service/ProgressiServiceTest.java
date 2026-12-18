@@ -10,13 +10,13 @@ import org.junit.jupiter.api.Test;
 import it.unibg.kickapp.model.Atleta;
 import it.unibg.kickapp.model.Insegnante;
 import it.unibg.kickapp.model.enums.Cintura;
-
+import org.junit.jupiter.api.BeforeEach;
 
 public class ProgressiServiceTest {
 	private ProgressiService service;
     private Atleta mario;
     private Insegnante luca;
-
+@BeforeEach
     void setUp() {
         service = new ProgressiService();
         mario = new Atleta("mario", "rossi", "mario@gmail.com", "123", LocalDate.of(2000, 1, 1));

@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import it.unibg.kickapp.model.Atleta;
 import it.unibg.kickapp.model.Utente;
-
+import org.junit.jupiter.api.BeforeEach;
 /**
  * test: login e logout.
  */
@@ -18,7 +18,7 @@ class AutenticazioneTest {
     private AccountService accountService;
     private AutenticazioneService auth;
     private Atleta mario;
-
+@BeforeEach
     void setUp() {
         accountService = new AccountService();
         auth = new AutenticazioneService(accountService);

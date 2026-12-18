@@ -5,7 +5,7 @@ import it.unibg.kickapp.model.Prenotazione;
 /**
  * observer usato solo nei test
  */
-class ObserverTest implements PrenotazioneObserver {
+class ObserverDiProva implements PrenotazioneObserver {
 
     int numeroNotifiche = 0;
     Prenotazione ultimaPrenotazione = null;

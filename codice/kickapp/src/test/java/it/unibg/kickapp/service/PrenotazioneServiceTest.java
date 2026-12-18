@@ -18,7 +18,7 @@ import it.unibg.kickapp.model.Prenotazione;
 import it.unibg.kickapp.model.enums.StatoAccount;
 import it.unibg.kickapp.model.enums.StatoPrenotazione;
 import it.unibg.kickapp.model.enums.TipoAbbonamento;
-
+import org.junit.jupiter.api.BeforeEach;
 /**
  * test: verifica funzionamento observer, prenotazioni in regole e non,
  * limiti sulla prenotazione della lezione
@@ -29,10 +29,10 @@ class PrenotazioneServiceTest {
 	    private Insegnante luca;
 	    private Lezione lezioneSuccessiva;
 	    private Atleta mario;
-	    private ObserverTest observer;
+	    private ObserverDiProva observer;
 	    private LocalDate oggi;
 
-
+@BeforeEach
     void setUp() {
         oggi = LocalDate.now();
         service = new PrenotazioneService();
@@ -43,7 +43,7 @@ class PrenotazioneServiceTest {
 
         mario = creaAtletaInRegola("mario@test.it");
 
-        observer = new ObserverTest();
+        observer = new ObserverDiProva();
         service.addObserver(observer);
     }
 
