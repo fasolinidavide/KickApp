@@ -11,10 +11,10 @@ public class Atleta extends Utente {
     private LocalDate dataNascita;
     private StatoAccount stato;
     private Cintura cinturaAttuale;
-    private List<Prenotazione> prenotazioni = new ArrayList<>();
-    private List<Abbonamento> abbonamenti = new ArrayList<>();
-    private List<CertificatoMedico> certificati = new ArrayList<>();
-    private List<PassaggioCintura> passaggiCintura = new ArrayList<>();
+    private final List<Prenotazione> prenotazioni = new ArrayList<>();
+    private final List<Abbonamento> abbonamenti = new ArrayList<>();
+    private final List<CertificatoMedico> certificati = new ArrayList<>();
+    private final List<PassaggioCintura> passaggiCintura = new ArrayList<>();
 
     public Atleta(String nome, String cognome, String email, String password, LocalDate dataNascita) {
         super(nome, cognome, email, password);

@@ -37,7 +37,7 @@ class LezioneServiceTest {
         assertEquals(Stato.PROGRAMMATA, l.getStato());
         assertTrue(luca.getLezioni().contains(l));
     }
-    
+
     @Test
     void calendarioLimiti() {
     	setUp();
@@ -52,6 +52,6 @@ class LezioneServiceTest {
         assertFalse(calendario.contains(prima));
         assertFalse(calendario.contains(dopo));
     }
-    
- 
+
+
 }

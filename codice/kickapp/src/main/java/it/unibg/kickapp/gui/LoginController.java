@@ -1,13 +1,12 @@
 package it.unibg.kickapp.gui;
 
+import it.unibg.kickapp.model.Atleta;
+import it.unibg.kickapp.model.Insegnante;
+import it.unibg.kickapp.model.Utente;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-
-import it.unibg.kickapp.model.Atleta;
-import it.unibg.kickapp.model.Insegnante;
-import it.unibg.kickapp.model.Utente;
 
 public class LoginController {
 

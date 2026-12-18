@@ -46,7 +46,7 @@ class PrenotazioneServiceTest {
         observer = new ObserverTest();
         service.addObserver(observer);
     }
-    
+
 
      // Crea un atleta attivo con abbonamento annuale e certificato validi.
     private Atleta creaAtletaInRegola(String email) {
@@ -61,7 +61,7 @@ class PrenotazioneServiceTest {
 
         return atleta;
     }
-    
+
     // funzionamento corretto dell'observer
     @Test
     void prenotaAvvisaLObserver() {
@@ -101,23 +101,23 @@ class PrenotazioneServiceTest {
         }
         assertTrue(errore);
     }
-    
+
     @Test
     void nonSiPuoPrenotareLezionePiena() {
     	setUp();
     	service.prenota(mario, lezioneSuccessiva);
-    	Atleta pino = creaAtletaInRegola("pino@gmail.com"); 
-    	
+    	Atleta pino = creaAtletaInRegola("pino@gmail.com");
+
     	boolean errore = false;
     	try {
     		service.prenota(pino, lezioneSuccessiva);
     	}catch(IllegalStateException e){
     		errore = true;
     	}
-    	
+
     	assertTrue(errore);
     }
-    
+
     @Test
     void nonSiPuoPrenotareDueVolteLaStessaLezione() {
     	setUp();
@@ -132,7 +132,7 @@ class PrenotazioneServiceTest {
         }
         assertTrue(errore);
     }
-    
+
     @Test
     void disdiciLiberaIlPosto() {
     	setUp();
@@ -143,7 +143,7 @@ class PrenotazioneServiceTest {
         assertEquals(StatoPrenotazione.DISDETTA, p.getStato());
         assertFalse(lezioneSuccessiva.isPiena());
     }
-    
+
     @Test
     void dopoLaDisdettPrenotaNuovamente() {
     	setUp();
@@ -154,8 +154,8 @@ class PrenotazioneServiceTest {
 
         assertEquals(StatoPrenotazione.ATTIVA, nuova.getStato());
     }
-    
-    
+
+
     @Test
     void cancellaLezioneAvvisaLObserver() {
         setUp();
@@ -167,6 +167,6 @@ class PrenotazioneServiceTest {
         assertEquals(p, observer.ultimaPrenotazione);
         assertEquals(StatoPrenotazione.DISDETTA, p.getStato());
     }
-    
+
 
 }

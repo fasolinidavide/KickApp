@@ -2,8 +2,11 @@ package it.unibg.kickapp.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.time.LocalDate;
+
 import org.junit.jupiter.api.Test;
+
 import it.unibg.kickapp.model.Atleta;
 import it.unibg.kickapp.model.Insegnante;
 import it.unibg.kickapp.model.enums.Cintura;
@@ -19,15 +22,15 @@ public class ProgressiServiceTest {
         mario = new Atleta("mario", "rossi", "mario@gmail.com", "123", LocalDate.of(2000, 1, 1));
         luca = new Insegnante("luca", "bianchi", "luca@gmail.com", "123");
     }
-    
+
     @Test
     void passaggioDiCinturaSuperioreAggiornaProfiloAtl() {
     	setUp();
     	service.registraPassaggioCintura(mario, Cintura.GIALLA, luca);
-    	
+
     	assertEquals(Cintura.GIALLA, mario.getCinturaAttuale());
     }
-    
+
     @Test
     void nonSiPuoPassareAllaStessaCintura() {
     	setUp();
@@ -39,7 +42,7 @@ public class ProgressiServiceTest {
         }
         assertTrue(errore);
     }
-    
+
     @Test
     void nonSiPuoTornareAUnaCinturaInferiore() {
     	setUp();
@@ -53,6 +56,6 @@ public class ProgressiServiceTest {
         }
         assertTrue(errore);
     }
-    
+
 
 }

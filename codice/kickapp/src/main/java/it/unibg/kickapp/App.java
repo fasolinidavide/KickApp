@@ -1,13 +1,12 @@
 package it.unibg.kickapp;
 
-import javafx.application.Application;
-import javafx.stage.Stage;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import it.unibg.kickapp.gui.DatiDemo;
 import it.unibg.kickapp.gui.Navigazione;
+import javafx.application.Application;
+import javafx.stage.Stage;
 
 public class App extends Application {
 

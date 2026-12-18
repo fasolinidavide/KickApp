@@ -24,7 +24,7 @@ class PosizioneServiceTest {
         mario = new Atleta("Mario", "Rossi", "mario@test.it", "pwd", LocalDate.of(2000, 5, 1));
         data = LocalDate.of(2026, 1, 10);
     }
-    
+
     @Test
     void certificatoConScadenzaPrimaDelRilascioDaErrore() {
     	setUp();
@@ -36,12 +36,12 @@ class PosizioneServiceTest {
         }
         assertTrue(errore);
     }
-    
-    @Test 
+
+    @Test
     void rinnovaAbbonamento(){
     	setUp();
     	Abbonamento abb = service.rinnovaAbbonamento(mario, TipoAbbonamento.ANNUALE, data, 450);
     	assertTrue(mario.getAbbonamenti().contains(abb));
     }
-    
+
 }

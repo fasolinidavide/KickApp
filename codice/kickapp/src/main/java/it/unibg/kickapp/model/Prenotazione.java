@@ -6,11 +6,11 @@ import it.unibg.kickapp.model.enums.StatoPrenotazione;
 
 public class Prenotazione {
     private int id;
-    private LocalDateTime data;
+    private final LocalDateTime data;
     private boolean presente;
     private StatoPrenotazione stato;
-    private Atleta atleta;
-    private Lezione lezione;
+    private final Atleta atleta;
+    private final Lezione lezione;
 
     public Prenotazione(Atleta atleta, Lezione lezione) {
         this.atleta = atleta;
@@ -19,7 +19,7 @@ public class Prenotazione {
         this.presente = false;
         this.stato = StatoPrenotazione.ATTIVA;
     }
-    
+
     public boolean isAttiva() {
     	return getStato() == StatoPrenotazione.ATTIVA;
     }

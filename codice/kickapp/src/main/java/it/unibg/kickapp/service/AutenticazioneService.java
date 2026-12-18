@@ -5,7 +5,7 @@ import it.unibg.kickapp.model.Utente;
 import it.unibg.kickapp.model.enums.StatoAccount;
 
 public class AutenticazioneService {
-    private AccountService accountService;
+    private final AccountService accountService;
     private Utente utenteCorrente;
 
     public AutenticazioneService(AccountService accountService) {

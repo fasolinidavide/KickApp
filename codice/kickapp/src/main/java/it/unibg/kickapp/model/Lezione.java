@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import it.unibg.kickapp.model.enums.Stato;
-import it.unibg.kickapp.model.enums.StatoPrenotazione;
 
 public class Lezione {
     private int id;
@@ -17,8 +16,8 @@ public class Lezione {
     private String disciplina;
     private int capienzaMassima;
     private Stato stato;
-    private Insegnante insegnante;
-    private List<Prenotazione> prenotazioni = new ArrayList<>();
+    private final Insegnante insegnante;
+    private final List<Prenotazione> prenotazioni = new ArrayList<>();
 
     public Lezione(Insegnante insegnante, LocalDate data, LocalTime oraInizio, int durataMinuti, String disciplina, int capienzaMassima) {
         this.insegnante = insegnante;
