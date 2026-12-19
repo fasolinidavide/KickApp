@@ -11,6 +11,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import it.unibg.kickapp.model.Atleta;
+import it.unibg.kickapp.model.Insegnante;
 import it.unibg.kickapp.model.enums.StatoAccount;
 
 /**
@@ -69,4 +70,22 @@ class AccountTest {
         service.rimuoviAtleta(mario);
         assertFalse(service.getUtenti().contains(mario));
     }
+    @Test
+    void aggiungiInsegnanteConEmailValida() {
+        Insegnante luca = service.aggiungiInsegnante("Luca", "bianchi", "marco@gmail.com", "123");
+        assertTrue(service.getUtenti().contains(luca));
+    }
+
+    @Test
+    void aggiungiInsegnanteConEmailNonValidaDaErrore() {
+        boolean errore = false;
+        try {
+            service.aggiungiInsegnante("luca", "bianchi", "ciao", "123");
+        } catch (IllegalArgumentException e) {
+            errore = true;
+        }
+        assertTrue(errore);
+        assertEquals(1, service.getUtenti().size());
+    }
+    
 }

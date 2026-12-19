@@ -217,6 +217,13 @@ public class InsegnanteController {
             mostra(messaggioLezioni, "La lezione è già cancellata", ROSSO);
             return;
         }
+        
+        // una lezione già terminata non può essere cancellata
+        if (l.isTerminata()) {
+            mostra(messaggioLezioni, "La lezione è già terminata", ROSSO);
+            return;
+        }
+
 
         Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
         conferma.setTitle("Cancella lezione");

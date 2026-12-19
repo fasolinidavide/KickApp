@@ -50,6 +50,9 @@ public class AccountService {
     }
 
     public Insegnante aggiungiInsegnante(String nome, String cognome, String email, String password) {
+        if (!email.contains("@")) {
+            throw new IllegalArgumentException("Email non valida");
+        }
         Insegnante i = new Insegnante(nome, cognome, email, password);
         utenti.add(i);
         return i;
