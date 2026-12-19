@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.time.ZoneId;
 
 import it.unibg.kickapp.model.enums.Stato;
 
@@ -47,6 +48,7 @@ public class Lezione {
         LocalDateTime fine = LocalDateTime.of(data, oraInizio).plusMinutes(durataMinuti);
         return fine.isBefore(LocalDateTime.now());
     }
+    
 
     public int getId() {
         return id;

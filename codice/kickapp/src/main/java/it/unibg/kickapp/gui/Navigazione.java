@@ -1,7 +1,6 @@
 package it.unibg.kickapp.gui;
 
 import java.io.IOException;
-
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;

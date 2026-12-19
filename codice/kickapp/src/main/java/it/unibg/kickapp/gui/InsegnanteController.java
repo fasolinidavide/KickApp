@@ -1,5 +1,6 @@
 package it.unibg.kickapp.gui;
 
+import java.time.LocalDateTime;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -8,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
-
+import java.time.ZoneId;
 import it.unibg.kickapp.model.Atleta;
 import it.unibg.kickapp.model.Insegnante;
 import it.unibg.kickapp.model.Lezione;
@@ -239,13 +240,19 @@ public class InsegnanteController {
             mostra(messaggioLezioni, "Compila tutti i campi", ROSSO);
             return;
         }
-        if (data.isBefore(LocalDate.now())) {
+        if (data.isBefore(LocalDate.now(ZoneId.systemDefault()))) {
             mostra(messaggioLezioni, "La data non può essere nel passato", ROSSO);
             return;
         }
 
         try {
             LocalTime ora = LocalTime.parse(nuovaOra.getText().trim());
+            
+        	if (LocalDateTime.of(data, ora).isBefore(LocalDateTime.now(ZoneId.systemDefault()))) {
+        	    mostra(messaggioLezioni, "L'orario è già passato", ROSSO);
+        	    return;
+        	}
+        	
             int durata = Integer.parseInt(nuovaDurata.getText().trim());
             int capienza = Integer.parseInt(nuovaCapienza.getText().trim());
 

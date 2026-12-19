@@ -3,7 +3,7 @@ package it.unibg.kickapp.gui;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
-
+import java.time.ZoneId;
 import it.unibg.kickapp.model.Amministratore;
 import it.unibg.kickapp.model.Atleta;
 import it.unibg.kickapp.model.Insegnante;
@@ -17,7 +17,9 @@ public class DatiDemo {
     }
 
     public static void carica() {
-        LocalDate oggi = LocalDate.now();
+    	final String KICKBOXING = "Kickboxing base";
+    	
+        LocalDate oggi = LocalDate.now(ZoneId.systemDefault());
 
         Servizi.ACCOUNT.getUtenti().add(new Amministratore("Admin", "KickApp", "admin@kickapp.it", "admin"));
 
@@ -40,12 +42,12 @@ public class DatiDemo {
         Servizi.POSIZIONE.registraCertificato(anna, oggi.minusDays(100), oggi.plusDays(265));
         Servizi.POSIZIONE.registraCertificato(sara, oggi.minusDays(400), oggi.minusDays(35));
 
-        Lezione settimanaScorsa = Servizi.LEZIONI.creaLezione(marco, oggi.minusDays(7), LocalTime.of(18, 0), 90, "Kickboxing base", 12);
-        Lezione ieri = Servizi.LEZIONI.creaLezione(marco, oggi.minusDays(1), LocalTime.of(18, 0), 90, "Kickboxing base", 12);
-        Lezione domani = Servizi.LEZIONI.creaLezione(marco, oggi.plusDays(1), LocalTime.of(18, 0), 90, "Kickboxing base", 12);
+        Lezione settimanaScorsa = Servizi.LEZIONI.creaLezione(marco, oggi.minusDays(7), LocalTime.of(18, 0), 90, KICKBOXING, 12);
+        Lezione ieri = Servizi.LEZIONI.creaLezione(marco, oggi.minusDays(1), LocalTime.of(18, 0), 90, KICKBOXING, 12);
+        Lezione domani = Servizi.LEZIONI.creaLezione(marco, oggi.plusDays(1), LocalTime.of(18, 0), 90, KICKBOXING, 12);
         Lezione sparring = Servizi.LEZIONI.creaLezione(elena, oggi.plusDays(1), LocalTime.of(19, 30), 60, "Sparring", 1);
         Servizi.LEZIONI.creaLezione(marco, oggi.plusDays(3), LocalTime.of(10, 0), 90, "Kickboxing avanzato", 10);
-        Servizi.LEZIONI.creaLezione(marco, oggi.plusDays(5), LocalTime.of(18, 0), 90, "Kickboxing base", 12);
+        Servizi.LEZIONI.creaLezione(marco, oggi.plusDays(5), LocalTime.of(18, 0), 90, KICKBOXING, 12);
         Servizi.LEZIONI.creaLezione(elena, oggi.plusDays(7), LocalTime.of(19, 0), 60, "K1", 10);
 
         Servizi.PRENOTAZIONI.prenota(mario, settimanaScorsa);

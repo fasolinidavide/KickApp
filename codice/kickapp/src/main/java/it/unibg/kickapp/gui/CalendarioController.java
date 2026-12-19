@@ -1,10 +1,9 @@
 package it.unibg.kickapp.gui;
-
+import java.time.ZoneId;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
 import java.util.List;
-
 import it.unibg.kickapp.model.Atleta;
 import it.unibg.kickapp.model.Lezione;
 import it.unibg.kickapp.model.Prenotazione;
@@ -67,7 +66,7 @@ public class CalendarioController implements PrenotazioneObserver {
         colPrenotato.setCellValueFactory(c -> new SimpleStringProperty(
                 trovaPrenotazione(c.getValue()) != null ? "Sì" : "No"));
 
-        dalPicker.setValue(LocalDate.now());
+        dalPicker.setValue(LocalDate.now(ZoneId.systemDefault()));
         alPicker.setValue(LocalDate.now().plusDays(7));
         Servizi.PRENOTAZIONI.addObserver(this);
         mostra();
@@ -113,6 +112,13 @@ public class CalendarioController implements PrenotazioneObserver {
             mostraErrore("Seleziona una lezione");
             return;
         }
+        
+        // la lezione già terminata non può essere disdetta 
+        if (l.isTerminata()) {
+            mostraErrore("La lezione è già terminata");
+            return;
+        }
+        
         Prenotazione p = trovaPrenotazione(l);
         if (p == null) {
             mostraErrore("Non sei prenotato a questa lezione");

@@ -3,7 +3,7 @@ package it.unibg.kickapp.gui;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-
+import java.time.ZoneId;
 import it.unibg.kickapp.model.Abbonamento;
 import it.unibg.kickapp.model.Atleta;
 import it.unibg.kickapp.model.CertificatoMedico;
@@ -20,6 +20,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import it.unibg.kickapp.model.Lezione;
+import it.unibg.kickapp.model.Prenotazione;
+import it.unibg.kickapp.model.enums.Stato;
 
 public class AdminController {
 
@@ -179,7 +182,7 @@ public class AdminController {
             return;
         }
         try {
-            Servizi.POSIZIONE.registraCertificato(a, LocalDate.now(), scadenza);
+            Servizi.POSIZIONE.registraCertificato(a, LocalDate.now(ZoneId.systemDefault()), scadenza);
             aggiornaTabelle();
             mostra(messaggioAtleti, "Certificato registrato per " + a.getNome(), VERDE);
         } catch (IllegalArgumentException e) {
@@ -197,7 +200,14 @@ public class AdminController {
         }
         try {
             double importo = Double.parseDouble(importoAbbonamento.getText().trim().replace(',', '.'));
-            Servizi.POSIZIONE.rinnovaAbbonamento(a, tipo, LocalDate.now(), importo);
+            
+            // quando veniva inserito un non numero o un importo negativo il programma continuava ad andare
+            if (!Double.isFinite(importo) || importo <= 0) {
+                mostra(messaggioAtleti, "L'importo deve essere maggiore di zero", ROSSO);
+                return;
+            }
+            
+            Servizi.POSIZIONE.rinnovaAbbonamento(a, tipo, LocalDate.now(ZoneId.systemDefault()), importo);
             aggiornaTabelle();
             mostra(messaggioAtleti, "Abbonamento rinnovato per " + a.getNome(), VERDE);
         } catch (NumberFormatException e) {
@@ -212,6 +222,13 @@ public class AdminController {
             mostra(messaggioAtleti, "Seleziona un atleta", ROSSO);
             return;
         }
+        // testando, eliminando l'atleta le sue prenotazioni non venivano eliminate
+        for (Prenotazione p : a.getPrenotazioni()) {
+            if (p.isAttiva() && !p.getLezione().isTerminata()) {
+                Servizi.PRENOTAZIONI.disdici(p);
+            }
+        }
+        
         Servizi.ACCOUNT.rimuoviAtleta(a);
         aggiornaTabelle();
         mostra(messaggioAtleti, a.getNome() + " è stato rimosso", VERDE);
@@ -227,6 +244,13 @@ public class AdminController {
             mostra(messaggioInsegnanti, "Compila tutti i campi", ROSSO);
             return;
         }
+        
+        // si poteva inseire anche una non mail
+        if (!email.contains("@")) {
+            mostra(messaggioInsegnanti, "Email non valida", ROSSO);
+            return;
+        }
+        
         for (Utente u : Servizi.ACCOUNT.getUtenti()) {
             if (u.getEmail().equalsIgnoreCase(email)) {
                 mostra(messaggioInsegnanti, "Email già usata", ROSSO);
@@ -249,6 +273,13 @@ public class AdminController {
             mostra(messaggioInsegnanti, "Seleziona un insegnante", ROSSO);
             return;
         }
+        // testando, eliminando l'insegnante le sue lezionis non venivano eliminate
+        for (Lezione l : i.getLezioni()) {
+            if (l.getStato() == Stato.PROGRAMMATA && !l.isTerminata()) {
+                Servizi.LEZIONI.cancellaLezione(l);
+            }
+        }
+        
         Servizi.ACCOUNT.rimuoviInsegnante(i);
         aggiornaTabelle();
         mostra(messaggioInsegnanti, i.getNome() + " è stato rimosso", VERDE);
@@ -265,7 +296,7 @@ public class AdminController {
         if (ab == null) {
             return "Nessuno";
         }
-        return ab.isValido(LocalDate.now()) ? "Valido" : "Scaduto";
+        return ab.isValido(LocalDate.now(ZoneId.systemDefault())) ? "Valido" : "Scaduto";
     }
 
     private String statoCertificato(Atleta a) {
@@ -273,7 +304,7 @@ public class AdminController {
         if (c == null) {
             return "Nessuno";
         }
-        return c.isValido(LocalDate.now()) ? "Valido" : "Scaduto";
+        return c.isValido(LocalDate.now(ZoneId.systemDefault())) ? "Valido" : "Scaduto";
     }
 
     private void mostra(Label label, String testo, String stile) {

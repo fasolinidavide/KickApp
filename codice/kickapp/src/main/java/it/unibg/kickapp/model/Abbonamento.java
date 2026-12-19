@@ -8,7 +8,7 @@ public class Abbonamento {
     private int id;
     private final TipoAbbonamento tipo;
     private final LocalDate dataInizio;
-    private LocalDate dataScadenza;
+    private final LocalDate dataScadenza;
     private final double importo;
 
     public Abbonamento(TipoAbbonamento tipo, LocalDate dataInizio, double importo) {

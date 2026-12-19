@@ -1,7 +1,6 @@
 package it.unibg.kickapp.gui;
-
+import java.time.ZoneId;
 import java.time.LocalDate;
-
 import it.unibg.kickapp.model.Utente;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -49,7 +48,7 @@ public class RegistrazioneController {
             erroreLabel.setText("Email non valida");
             return;
         }
-        if (!dataNascita.isBefore(LocalDate.now())) {
+        if (!dataNascita.isBefore(LocalDate.now(ZoneId.systemDefault()))) {
             erroreLabel.setText("La data di nascita deve essere nel passato");
             return;
         }
