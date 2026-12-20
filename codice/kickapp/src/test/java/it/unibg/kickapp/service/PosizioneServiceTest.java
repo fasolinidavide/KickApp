@@ -43,5 +43,38 @@ class PosizioneServiceTest {
     	Abbonamento abb = service.rinnovaAbbonamento(mario, TipoAbbonamento.ANNUALE, data, 450);
     	assertTrue(mario.getAbbonamenti().contains(abb));
     }
+    
+    @Test
+    void importoNegativoDaErrore() {
+        boolean errore = false;
+        try {
+            service.rinnovaAbbonamento(mario, TipoAbbonamento.MENSILE, data, -111);
+        } catch (IllegalArgumentException e) {
+            errore = true;
+        }
+        assertTrue(errore);
+    }
+
+    @Test
+    void importoZeroDaErrore() {
+        boolean errore = false;
+        try {
+            service.rinnovaAbbonamento(mario, TipoAbbonamento.MENSILE, data, 0);
+        } catch (IllegalArgumentException e) {
+            errore = true;
+        }
+        assertTrue(errore);
+    }
+
+    @Test
+    void importoNonNumericoDaErrore() {
+        boolean errore = false;
+        try {
+            service.rinnovaAbbonamento(mario, TipoAbbonamento.MENSILE, data, Double.NaN);
+        } catch (IllegalArgumentException e) {
+            errore = true;
+        }
+        assertTrue(errore);
+    }
 
 }

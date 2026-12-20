@@ -2,7 +2,7 @@ package it.unibg.kickapp.gui;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-
+import java.time.ZoneId;
 import it.unibg.kickapp.model.Abbonamento;
 import it.unibg.kickapp.model.Atleta;
 import it.unibg.kickapp.model.CertificatoMedico;
@@ -76,7 +76,7 @@ public class AtletaController {
     }
 
     private void mostraPosizione() {
-        LocalDate oggi = LocalDate.now();
+        LocalDate oggi = LocalDate.now(ZoneId.systemDefault());
 
         Abbonamento ab = Servizi.POSIZIONE.getStatoAbbonamento(atleta);
         if (ab == null) {
