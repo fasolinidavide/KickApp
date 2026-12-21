@@ -55,9 +55,11 @@ L'applicazione non richiede server o database esterni da installare.
 ```
 KickApp/
 ├── README.md
-├── .gitignore                  file generati esclusi (target/, *.class)
-├── doc/                        documentazione
+├── LICENSE
+├── .gitignore                  
+├── doc/                        
 │   ├── project plan/
+│   ├── Analisi dei requisiti/
 │   ├── diagramma casi d'uso/
 │   ├── class diagram/
 │   ├── macchina a stati/
@@ -66,12 +68,16 @@ KickApp/
 │   ├── diagramma di attività/
 │   ├── diagramma delle componenti/
 │   ├── diagramma package/
-│   └── relazione sul testing/
+│   ├── Documento di architettura e design/
+│   ├── relazione sul testing/
+│   ├── relazione sulla manutenzione/
+│   └── relazione sulla gestione progetto/
 └── codice/
-    └── kickapp/                progetto Eclipse / Maven
+    └── kickapp/               
         ├── .project, .classpath, pom.xml
-        ├── src/main/java       sorgenti
-        ├── src/main/resources  schermate FXML e configurazione log4j
+        ├── .gitignore         
+        ├── src/main/java       
+        ├── src/main/resources  
         └── src/test/java       test JUnit
 ```
 
@@ -155,5 +161,5 @@ Il login si fa con email e password.
 
 | Nome e cognome | Matricola | Attività principali | Account GitHub |
 |---|---|---|---|
-| Davide Fasolini | 1093212 | Project Plan, modellazione UML, progetto Maven, test e documentazione | [@fasolinidavide](https://github.com/fasolinidavide) |
-| Francesco Scaburri | 1093019 | Modellazione UML, correzione delle classi generate, interfaccia grafica JavaFX | [@SCABU](https://github.com/SCABU) |
+| Davide Fasolini | 1093212| [@fasolinidavide](https://github.com/fasolinidavide) |
+| Francesco Scaburri | 1093019| [@SCABU](https://github.com/SCABU) |
