@@ -160,6 +160,5 @@ Il login si fa con email e password.
 ## Il team
 
 | Nome e cognome | Matricola | Account GitHub |
-|---|---|---|---|
 | Davide Fasolini | 1093212| [@fasolinidavide](https://github.com/fasolinidavide) |
 | Francesco Scaburri | 1093019| [@SCABU](https://github.com/SCABU) |
